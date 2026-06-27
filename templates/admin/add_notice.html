@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Add New Drive{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="mb-4">
+                <h2>Add New Placement Drive</h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'admin_app:dashboard' %}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'admin_app:manage_drives' %}">Manage Drives</a></li>
+                        <li class="breadcrumb-item active">Add Drive</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Drive Form -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Drive Information</h5>
+                        </div>
+                        <div class="card-body">
+                            <form method="post">
+                                {% csrf_token %}
+                                
+                                <!-- Basic Information -->
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        {{ form.title|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-6">
+                                        {{ form.company_name|as_crispy_field }}
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    {{ form.description|as_crispy_field }}
+                                </div>
+
+                                <!-- Eligibility Criteria -->
+                                <h6 class="mb-3 text-primary">Eligibility Criteria</h6>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        {{ form.min_cgpa|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-6">
+                                        {{ form.eligible_year|as_crispy_field }}
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    {{ form.eligible_departments|as_crispy_field }}
+                                </div>
+
+                                <!-- Timeline -->
+                                <h6 class="mb-3 text-primary">Timeline</h6>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        {{ form.last_date|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-6">
+                                        {{ form.status|as_crispy_field }}
+                                    </div>
+                                </div>
+
+                                <!-- Form Actions -->
+                                <div class="d-flex justify-content-between">
+                                    <a href="{% url 'admin_app:manage_drives' %}" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left"></i> Back to Drives
+                                    </a>
+                                    <div>
+                                        <button type="submit" name="save_draft" class="btn btn-outline-primary me-2">
+                                            <i class="fas fa-save"></i> Save as Draft
+                                        </button>
+                                        <button type="submit" name="save_active" class="btn btn-primary">
+                                            <i class="fas fa-check"></i> Save & Activate
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Help Card -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="card-title mb-0">
+                                <i class="fas fa-info-circle text-info"></i> Help & Guidelines
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <strong>Drive Title:</strong>
+                                <p class="small text-muted">Use a clear, descriptive title like "Software Developer - TCS" or "Data Analyst - Infosys"</p>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <strong>Eligibility Criteria:</strong>
+                                <ul class="small text-muted">
+                                    <li>Set minimum CGPA requirement</li>
+                                    <li>Select target graduation year</li>
+                                    <li>Choose eligible departments</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <strong>Status Options:</strong>
+                                <ul class="small text-muted">
+                                    <li><strong>Draft:</strong> Not visible to students</li>
+                                    <li><strong>Active:</strong> Students can see and respond</li>
+                                    <li><strong>Closed:</strong> No longer accepting responses</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="alert alert-info">
+                                <small>
+                                    <i class="fas fa-lightbulb"></i>
+                                    <strong>Tip:</strong> You can save as draft first to review all details, then activate when ready to notify students.
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Card -->
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h6 class="card-title mb-0">
+                                <i class="fas fa-eye text-success"></i> Student View Preview
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="border rounded p-3 bg-light">
+                                <h6 class="text-primary" id="preview-title">Drive Title</h6>
+                                <p class="small text-muted mb-2" id="preview-company">Company Name</p>
+                                <p class="small mb-2" id="preview-description">Drive description will appear here...</p>
+                                <div class="d-flex justify-content-between small">
+                                    <span><strong>CGPA:</strong> <span id="preview-cgpa">-</span></span>
+                                    <span><strong>Last Date:</strong> <span id="preview-date">-</span></span>
+                                </div>
+                            </div>
+                            <small class="text-muted">This is how students will see the drive notification.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Live preview functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const titleInput = document.querySelector('input[name="title"]');
+    const companyInput = document.querySelector('input[name="company_name"]');
+    const descriptionInput = document.querySelector('textarea[name="description"]');
+    const cgpaInput = document.querySelector('input[name="min_cgpa"]');
+    const dateInput = document.querySelector('input[name="last_date"]');
+    
+    function updatePreview() {
+        document.getElementById('preview-title').textContent = titleInput.value || 'Drive Title';
+        document.getElementById('preview-company').textContent = companyInput.value || 'Company Name';
+        document.getElementById('preview-description').textContent = descriptionInput.value || 'Drive description will appear here...';
+        document.getElementById('preview-cgpa').textContent = cgpaInput.value || '-';
+        document.getElementById('preview-date').textContent = dateInput.value || '-';
+    }
+    
+    [titleInput, companyInput, descriptionInput, cgpaInput, dateInput].forEach(input => {
+        if (input) {
+            input.addEventListener('input', updatePreview);
+        }
+    });
+});
+</script>
+{% endblock %}

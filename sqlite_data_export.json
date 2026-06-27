@@ -1,0 +1,239 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin1",
+      "email": "admin1@college.edu",
+      "first_name": "John",
+      "last_name": "Admin",
+      "is_staff": true,
+      "is_active": true,
+      "is_superuser": false,
+      "date_joined": "2026-02-28T15:45:07.653137+00:00",
+      "last_login": "2026-03-03T21:44:53.563835+00:00",
+      "password": "pbkdf2_sha256$600000$FKvpNnEEKD4rt3eVUF9XFP$xsPObDHsC9p4UiffP039tY+QY0DqPRQJmKxNFKLzryw="
+    },
+    {
+      "id": 2,
+      "username": "placement_head",
+      "email": "placement@college.edu",
+      "first_name": "Sarah",
+      "last_name": "Wilson",
+      "is_staff": true,
+      "is_active": true,
+      "is_superuser": false,
+      "date_joined": "2026-02-28T15:45:08.414812+00:00",
+      "last_login": null,
+      "password": "pbkdf2_sha256$600000$tQHhULqwRYi3Rmq4dKLtJT$LRx0ULJAkhbMvA/FZf/6192c0HxiT4BjwqUi26v1mDs="
+    },
+    {
+      "id": 14,
+      "username": "student99",
+      "email": "nexvisionlabs@gmail.com",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "is_superuser": false,
+      "date_joined": "2026-03-03T20:35:16.715159+00:00",
+      "last_login": "2026-03-03T21:37:24.603300+00:00",
+      "password": "pbkdf2_sha256$600000$lCwVEYxqNEZANWlJ5v0uDJ$HjEAUihD6pBMX1zagwDQz5Jzu2rOz+9VUd8hepn/Q4c="
+    },
+    {
+      "id": 16,
+      "username": "student09",
+      "email": "dineshkkrezhil12@gmail.com",
+      "first_name": "",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "is_superuser": false,
+      "date_joined": "2026-03-03T21:12:23.082653+00:00",
+      "last_login": "2026-03-03T21:36:42.807421+00:00",
+      "password": "pbkdf2_sha256$600000$mKT9TgWtva9XALtTAlZZMM$gV+9fHQrMk7wmutqvOgCYWHtADC9GpTeTVVKALcm0aE="
+    },
+    {
+      "id": 17,
+      "username": "admin",
+      "email": "motodinesh44@gmail.com",
+      "first_name": "Dinesh",
+      "last_name": "",
+      "is_staff": false,
+      "is_active": true,
+      "is_superuser": false,
+      "date_joined": "2026-03-03T21:46:46.966789+00:00",
+      "last_login": "2026-03-03T21:49:35.179827+00:00",
+      "password": "pbkdf2_sha256$600000$zGFIGoTt074bmP9FhBZaaZ$T6XMYi4ofHcQUEXzwyNuGRYazXav69kMvKDj9IDHZXA="
+    }
+  ],
+  "admin_profiles": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "name": "John Admin",
+      "email": "admin1@temp.example.com",
+      "department": null,
+      "employee_id": null,
+      "phone": null,
+      "created_at": "2026-02-28T15:45:08.398998+00:00",
+      "updated_at": "2026-03-03T19:04:03.468635+00:00"
+    },
+    {
+      "id": 2,
+      "user_id": 2,
+      "name": "Sarah Wilson",
+      "email": "admin2@temp.example.com",
+      "department": null,
+      "employee_id": null,
+      "phone": null,
+      "created_at": "2026-02-28T15:45:09.116494+00:00",
+      "updated_at": "2026-03-03T19:04:03.468635+00:00"
+    },
+    {
+      "id": 3,
+      "user_id": 17,
+      "name": "Dinesh",
+      "email": "motodinesh44@gmail.com",
+      "department": null,
+      "employee_id": "ADM001",
+      "phone": null,
+      "created_at": "2026-03-03T21:46:47.652501+00:00",
+      "updated_at": "2026-03-03T21:46:47.652501+00:00"
+    }
+  ],
+  "student_profiles": [
+    {
+      "id": 12,
+      "user_id": 14,
+      "name": "DINESH",
+      "email": "nexvisionlabs@gmail.com",
+      "roll_number": "1906010",
+      "department": "CSE",
+      "year": "1",
+      "cgpa": 9.0,
+      "phone": "",
+      "is_approved": true,
+      "approved_at": "2026-03-03T20:35:50.584648+00:00",
+      "approved_by_id": 1,
+      "created_at": "2026-03-03T20:35:17.428043+00:00",
+      "updated_at": "2026-03-03T20:35:50.584648+00:00"
+    },
+    {
+      "id": 14,
+      "user_id": 16,
+      "name": "RAMESH",
+      "email": "dineshkkrezhil12@gmail.com",
+      "roll_number": "1234",
+      "department": "CSE",
+      "year": "4",
+      "cgpa": 9.0,
+      "phone": "+16374641804",
+      "is_approved": true,
+      "approved_at": "2026-03-03T21:12:44.214677+00:00",
+      "approved_by_id": 1,
+      "created_at": "2026-03-03T21:12:24.266858+00:00",
+      "updated_at": "2026-03-03T21:28:21.120945+00:00"
+    }
+  ],
+  "drives": [
+    {
+      "id": 6,
+      "title": "Sample",
+      "company_name": "StartupHub IN",
+      "description": "Sample company",
+      "eligible_departments": [
+        "CSE",
+        "ECE",
+        "EEE",
+        "MECH",
+        "CIVIL",
+        "IT",
+        "CHEM",
+        "AERO"
+      ],
+      "eligible_year": "4",
+      "min_cgpa": 7.0,
+      "last_date": "2026-03-05T17:22:00+00:00",
+      "status": "Active",
+      "created_by_id": 1,
+      "created_at": "2026-02-28T17:19:39.208767+00:00",
+      "updated_at": "2026-02-28T17:19:39.208767+00:00"
+    },
+    {
+      "id": 5,
+      "title": "Quality Assurance Engineer",
+      "company_name": "TestPro Solutions",
+      "description": "Join our QA team to ensure software quality through testing, automation, and process improvement.",
+      "eligible_departments": [
+        "CSE",
+        "IT",
+        "ECE",
+        "EEE",
+        "MECH",
+        "CIVIL"
+      ],
+      "eligible_year": "4",
+      "min_cgpa": 7.0,
+      "last_date": "2026-03-04T07:45:16+00:00",
+      "status": "Active",
+      "created_by_id": 1,
+      "created_at": "2026-02-28T15:45:16.979285+00:00",
+      "updated_at": "2026-02-28T16:15:40.151725+00:00"
+    },
+    {
+      "id": 4,
+      "title": "Software Intern",
+      "company_name": "StartupHub",
+      "description": "Internship opportunity for 3rd year students. Work on real projects, learn new technologies, and gain industry experience.",
+      "eligible_departments": [
+        "CSE",
+        "IT",
+        "ECE"
+      ],
+      "eligible_year": "4",
+      "min_cgpa": 7.5,
+      "last_date": "2026-03-30T15:45:16+00:00",
+      "status": "Active",
+      "created_by_id": 1,
+      "created_at": "2026-02-28T15:45:16.958375+00:00",
+      "updated_at": "2026-02-28T17:15:13.737695+00:00"
+    },
+    {
+      "id": 2,
+      "title": "Data Scientist",
+      "company_name": "DataMind Analytics",
+      "description": "Join our data science team to work on machine learning projects, data analysis, and predictive modeling. Experience with Python, R, and SQL preferred.",
+      "eligible_departments": [
+        "CSE",
+        "IT",
+        "ECE"
+      ],
+      "eligible_year": "4",
+      "min_cgpa": 8.0,
+      "last_date": "2026-03-20T15:45:16.929437+00:00",
+      "status": "Active",
+      "created_by_id": 1,
+      "created_at": "2026-02-28T15:45:16.931954+00:00",
+      "updated_at": "2026-02-28T17:14:53.283100+00:00"
+    },
+    {
+      "id": 1,
+      "title": "Software Developer - Full Stack",
+      "company_name": "TechCorp Solutions",
+      "description": "We are looking for talented full-stack developers to join our dynamic team. You will work on cutting-edge web applications using modern technologies like React, Node.js, and Python.",
+      "eligible_departments": [
+        "CSE",
+        "IT"
+      ],
+      "eligible_year": "4",
+      "min_cgpa": 7.5,
+      "last_date": "2026-03-15T15:45:16+00:00",
+      "status": "Active",
+      "created_by_id": 1,
+      "created_at": "2026-02-28T15:45:16.914131+00:00",
+      "updated_at": "2026-02-28T16:15:17.986033+00:00"
+    }
+  ],
+  "drive_responses": [],
+  "profile_change_requests": []
+}

@@ -1,0 +1,258 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Edit Drive{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="mb-4">
+                <h2>Edit Placement Drive</h2>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="{% url 'admin_app:dashboard' %}">Dashboard</a></li>
+                        <li class="breadcrumb-item"><a href="{% url 'admin_app:manage_drives' %}">Manage Drives</a></li>
+                        <li class="breadcrumb-item active">Edit Drive</li>
+                    </ol>
+                </nav>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <!-- Drive Form -->
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h5 class="card-title mb-0">Drive Information</h5>
+                            <span class="badge {% if drive.status == 'Active' %}bg-success{% elif drive.status == 'Closed' %}bg-secondary{% else %}bg-warning{% endif %}">
+                                {{ drive.status }}
+                            </span>
+                        </div>
+                        <div class="card-body">
+                            <form method="post">
+                                {% csrf_token %}
+                                
+                                <!-- Basic Information -->
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        {{ form.title|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-6">
+                                        {{ form.company_name|as_crispy_field }}
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    {{ form.description|as_crispy_field }}
+                                </div>
+
+                                <!-- Eligibility Criteria -->
+                                <h6 class="mb-3 text-primary">Eligibility Criteria</h6>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        {{ form.min_cgpa|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-6">
+                                        {{ form.eligible_year|as_crispy_field }}
+                                    </div>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label class="form-label">Eligible Departments</label>
+                                    <div class="row">
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="eligible_departments" value="CSE" id="dept_cse" 
+                                                       {% if 'CSE' in drive.eligible_departments %}checked{% endif %}>
+                                                <label class="form-check-label" for="dept_cse">CSE</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="eligible_departments" value="IT" id="dept_it"
+                                                       {% if 'IT' in drive.eligible_departments %}checked{% endif %}>
+                                                <label class="form-check-label" for="dept_it">IT</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="eligible_departments" value="ECE" id="dept_ece"
+                                                       {% if 'ECE' in drive.eligible_departments %}checked{% endif %}>
+                                                <label class="form-check-label" for="dept_ece">ECE</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="eligible_departments" value="EEE" id="dept_eee"
+                                                       {% if 'EEE' in drive.eligible_departments %}checked{% endif %}>
+                                                <label class="form-check-label" for="dept_eee">EEE</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="eligible_departments" value="MECH" id="dept_mech"
+                                                       {% if 'MECH' in drive.eligible_departments %}checked{% endif %}>
+                                                <label class="form-check-label" for="dept_mech">MECH</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-2">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" name="eligible_departments" value="CIVIL" id="dept_civil"
+                                                       {% if 'CIVIL' in drive.eligible_departments %}checked{% endif %}>
+                                                <label class="form-check-label" for="dept_civil">CIVIL</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Timeline -->
+                                <h6 class="mb-3 text-primary">Timeline</h6>
+                                <div class="row mb-3">
+                                    <div class="col-md-6">
+                                        {{ form.last_date|as_crispy_field }}
+                                    </div>
+                                    <div class="col-md-6">
+                                        {{ form.status|as_crispy_field }}
+                                    </div>
+                                </div>
+
+                                <!-- Form Actions -->
+                                <div class="d-flex justify-content-between">
+                                    <a href="{% url 'admin_app:manage_drives' %}" class="btn btn-secondary">
+                                        <i class="fas fa-arrow-left"></i> Back to Drives
+                                    </a>
+                                    <div>
+                                        <a href="{% url 'admin_app:drive_responses' drive.id %}" class="btn btn-outline-info me-2">
+                                            <i class="fas fa-eye"></i> View Responses ({{ drive.total_responses }})
+                                        </a>
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Update Drive
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <!-- Drive Statistics -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h6 class="card-title mb-0">
+                                <i class="fas fa-chart-bar text-primary"></i> Drive Statistics
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-4">
+                                    <div class="border-end">
+                                        <h4 class="text-primary mb-0">{{ drive.total_responses }}</h4>
+                                        <small class="text-muted">Total Responses</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="border-end">
+                                        <h4 class="text-success mb-0">{{ drive.opt_in_count }}</h4>
+                                        <small class="text-muted">Opted In</small>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <h4 class="text-danger mb-0">{{ drive.opt_out_count }}</h4>
+                                    <small class="text-muted">Opted Out</small>
+                                </div>
+                            </div>
+                            
+                            <hr>
+                            
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Response Rate:</span>
+                                    <span class="fw-bold">{{ drive.response_rate }}%</span>
+                                </div>
+                                <div class="progress mt-1">
+                                    <div class="progress-bar" role="progressbar" style="width: {{ drive.response_rate }}%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <span>Days Remaining:</span>
+                                    <span class="fw-bold {% if drive.days_remaining <= 0 %}text-danger{% elif drive.days_remaining <= 7 %}text-warning{% else %}text-success{% endif %}">
+                                        {% if drive.days_remaining > 0 %}
+                                            {{ drive.days_remaining }} days
+                                        {% else %}
+                                            Expired
+                                        {% endif %}
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <small class="text-muted">Created: {{ drive.created_at|date:"M d, Y" }}</small><br>
+                                <small class="text-muted">Last Updated: {{ drive.updated_at|date:"M d, Y H:i" }}</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Warning Card -->
+                    {% if drive.total_responses > 0 %}
+                    <div class="card mt-3 border-warning">
+                        <div class="card-header bg-warning bg-opacity-10">
+                            <h6 class="card-title mb-0 text-warning">
+                                <i class="fas fa-exclamation-triangle"></i> Important Notice
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <p class="small mb-2">This drive has <strong>{{ drive.total_responses }} responses</strong>. Changing eligibility criteria may affect:</p>
+                            <ul class="small mb-3">
+                                <li>Student notification visibility</li>
+                                <li>Response validity</li>
+                                <li>Analytics accuracy</li>
+                            </ul>
+                            <div class="alert alert-warning">
+                                <small>
+                                    <i class="fas fa-info-circle"></i>
+                                    Consider creating a new drive for major changes instead of editing this one.
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Quick Actions -->
+                    <div class="card mt-3">
+                        <div class="card-header">
+                            <h6 class="card-title mb-0">
+                                <i class="fas fa-bolt text-warning"></i> Quick Actions
+                            </h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-grid gap-2">
+                                <form method="post" action="{% url 'admin_app:toggle_drive_status' drive.id %}">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn {% if drive.status == 'Active' %}btn-warning{% else %}btn-success{% endif %} w-100">
+                                        <i class="fas {% if drive.status == 'Active' %}fa-pause{% else %}fa-play{% endif %}"></i>
+                                        {% if drive.status == 'Active' %}Close Drive{% else %}Activate Drive{% endif %}
+                                    </button>
+                                </form>
+                                
+                                <a href="{% url 'admin_app:drive_responses' drive.id %}" class="btn btn-outline-info">
+                                    <i class="fas fa-users"></i> View All Responses
+                                </a>
+                                
+                                <a href="{% url 'admin_app:delete_drive' drive.pk %}" class="btn btn-outline-danger"
+                                   onclick="return confirm('Are you sure you want to delete this drive? This action cannot be undone.')">
+                                    <i class="fas fa-trash"></i> Delete Drive
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

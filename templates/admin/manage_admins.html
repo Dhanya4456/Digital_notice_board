@@ -1,0 +1,463 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Manage Admins{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h2><i class="fas fa-user-shield"></i> Admin Management</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item"><a href="{% url 'admin_app:dashboard' %}">Dashboard</a></li>
+                            <li class="breadcrumb-item active">Manage Admins</li>
+                        </ol>
+                    </nav>
+                </div>
+                <div>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addAdminModal">
+                        <i class="fas fa-user-plus"></i> Add New Admin
+                    </button>
+                </div>
+            </div>
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        <i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            <!-- Stats Cards -->
+            <div class="row mb-4">
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">Total Admins</h6>
+                                    <h3 class="mb-0">{{ admins.count }}</h3>
+                                </div>
+                                <div class="bg-primary bg-opacity-10 p-3 rounded">
+                                    <i class="fas fa-users-cog fa-2x text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">Active Admins</h6>
+                                    <h3 class="mb-0 text-success">{{ active_admins }}</h3>
+                                </div>
+                                <div class="bg-success bg-opacity-10 p-3 rounded">
+                                    <i class="fas fa-user-check fa-2x text-success"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <h6 class="text-muted mb-2">Super Admins</h6>
+                                    <h3 class="mb-0 text-info">{{ super_admins }}</h3>
+                                </div>
+                                <div class="bg-info bg-opacity-10 p-3 rounded">
+                                    <i class="fas fa-crown fa-2x text-info"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admins Table -->
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white border-bottom">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list"></i> Admin Users
+                        <span class="badge bg-primary ms-2">{{ admins.count }} total</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% if admins %}
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th><i class="fas fa-user"></i> Admin</th>
+                                        <th><i class="fas fa-envelope"></i> Email</th>
+                                        <th><i class="fas fa-building"></i> Department</th>
+                                        <th><i class="fas fa-id-badge"></i> Employee ID</th>
+                                        <th><i class="fas fa-phone"></i> Phone</th>
+                                        <th><i class="fas fa-toggle-on"></i> Status</th>
+                                        <th><i class="fas fa-cog"></i> Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for admin in admins %}
+                                        <tr>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <div class="avatar-md bg-gradient-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3 shadow-sm">
+                                                        <strong>{{ admin.user.username|first|upper }}</strong>
+                                                    </div>
+                                                    <div>
+                                                        <strong class="d-block">{{ admin.user.username }}</strong>
+                                                        {% if admin.user.is_superuser %}
+                                                            <span class="badge bg-warning text-dark">
+                                                                <i class="fas fa-crown"></i> Super Admin
+                                                            </span>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <small>{{ admin.email|default:"Not set" }}</small>
+                                            </td>
+                                            <td>
+                                                {% if admin.department %}
+                                                    <span class="badge bg-info bg-opacity-75">{{ admin.department }}</span>
+                                                {% else %}
+                                                    <span class="text-muted">-</span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <small>{{ admin.employee_id|default:"-" }}</small>
+                                            </td>
+                                            <td>
+                                                <small>{{ admin.phone|default:"-" }}</small>
+                                            </td>
+                                            <td>
+                                                {% if admin.user.is_active %}
+                                                    <span class="badge bg-success">
+                                                        <i class="fas fa-check-circle"></i> Active
+                                                    </span>
+                                                {% else %}
+                                                    <span class="badge bg-danger">
+                                                        <i class="fas fa-times-circle"></i> Inactive
+                                                    </span>
+                                                {% endif %}
+                                            </td>
+                                            <td>
+                                                <div class="btn-group" role="group">
+                                                    <button type="button" class="btn btn-sm btn-outline-primary" 
+                                                            onclick="viewAdmin({{ admin.id }})" title="View Details">
+                                                        <i class="fas fa-eye"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-sm btn-outline-warning" 
+                                                            onclick="editAdmin({{ admin.id }}, '{{ admin.user.username }}', '{{ admin.email }}', '{{ admin.department }}', '{{ admin.employee_id }}', '{{ admin.phone }}')" 
+                                                            title="Edit">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    {% if not admin.user.is_superuser and admin.user != request.user %}
+                                                        <button type="button" class="btn btn-sm btn-outline-danger" 
+                                                                onclick="toggleAdminStatus({{ admin.id }}, '{{ admin.user.username }}', {{ admin.user.is_active|yesno:'true,false' }})" 
+                                                                title="{% if admin.user.is_active %}Deactivate{% else %}Activate{% endif %}">
+                                                            <i class="fas fa-{% if admin.user.is_active %}ban{% else %}check{% endif %}"></i>
+                                                        </button>
+                                                    {% endif %}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    {% else %}
+                        <div class="text-center py-5">
+                            <i class="fas fa-user-shield fa-3x text-muted mb-3"></i>
+                            <h5 class="text-muted">No admin users found</h5>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Add Admin Modal -->
+<div class="modal fade" id="addAdminModal" tabindex="-1" aria-labelledby="addAdminModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="addAdminModalLabel">
+                    <i class="fas fa-user-plus"></i> Add New Admin
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form method="post" action="{% url 'admin_app:add_admin' %}">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-semibold">Username *</label>
+                        <input type="text" class="form-control" id="username" name="username" required>
+                        <small class="text-muted">Used for login</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-semibold">Full Name *</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                        <small class="text-muted">Display name for the admin</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-semibold">Email Address *</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                        <small class="text-muted">Required for password reset</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-semibold">Password *</label>
+                        <input type="password" class="form-control" id="password" name="password" required minlength="8">
+                        <small class="text-muted">Minimum 8 characters</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="department" class="form-label fw-semibold">Department</label>
+                        <input type="text" class="form-control" id="department" name="department" placeholder="e.g., Placement Cell">
+                    </div>
+                    <div class="mb-3">
+                        <label for="employee_id" class="form-label fw-semibold">Employee ID</label>
+                        <input type="text" class="form-control" id="employee_id" name="employee_id" placeholder="e.g., EMP001">
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label fw-semibold">Phone</label>
+                        <input type="text" class="form-control" id="phone" name="phone" placeholder="e.g., +91 9876543210">
+                    </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="is_superuser" name="is_superuser">
+                        <label class="form-check-label" for="is_superuser">
+                            <i class="fas fa-crown text-warning"></i> Make Super Admin
+                        </label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Create Admin
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Admin Modal -->
+<div class="modal fade" id="editAdminModal" tabindex="-1" aria-labelledby="editAdminModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title" id="editAdminModalLabel">
+                    <i class="fas fa-edit"></i> Edit Admin
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="editAdminForm" method="post">
+                {% csrf_token %}
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="edit_username" class="form-label fw-semibold">Username</label>
+                        <input type="text" class="form-control" id="edit_username" readonly>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_email" class="form-label fw-semibold">Email *</label>
+                        <input type="email" class="form-control" id="edit_email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_department" class="form-label fw-semibold">Department</label>
+                        <input type="text" class="form-control" id="edit_department" name="department">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_employee_id" class="form-label fw-semibold">Employee ID</label>
+                        <input type="text" class="form-control" id="edit_employee_id" name="employee_id">
+                    </div>
+                    <div class="mb-3">
+                        <label for="edit_phone" class="form-label fw-semibold">Phone</label>
+                        <input type="text" class="form-control" id="edit_phone" name="phone">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                        <i class="fas fa-times"></i> Cancel
+                    </button>
+                    <button type="submit" class="btn btn-warning">
+                        <i class="fas fa-save"></i> Update Admin
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- View Admin Modal -->
+<div class="modal fade" id="viewAdminModal" tabindex="-1" aria-labelledby="viewAdminModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="viewAdminModalLabel">
+                    <i class="fas fa-user"></i> Admin Details
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body" id="viewAdminContent">
+                <!-- Content loaded via JavaScript -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.avatar-md {
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(0, 123, 255, 0.05);
+    transition: background-color 0.2s ease;
+}
+
+.card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+</style>
+
+<script>
+function editAdmin(adminId, username, email, department, employeeId, phone) {
+    document.getElementById('edit_username').value = username;
+    document.getElementById('edit_email').value = email || '';
+    document.getElementById('edit_department').value = department || '';
+    document.getElementById('edit_employee_id').value = employeeId || '';
+    document.getElementById('edit_phone').value = phone || '';
+    document.getElementById('editAdminForm').action = `/admin-panel/admins/${adminId}/edit/`;
+    
+    const modal = new bootstrap.Modal(document.getElementById('editAdminModal'));
+    modal.show();
+}
+
+function viewAdmin(adminId) {
+    fetch(`/admin-panel/admins/${adminId}/view/`)
+        .then(response => response.json())
+        .then(data => {
+            const content = `
+                <div class="row">
+                    <div class="col-12 text-center mb-3">
+                        <div class="avatar-xl bg-gradient-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center shadow">
+                            <h1 class="mb-0">${data.username.charAt(0).toUpperCase()}</h1>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <table class="table">
+                            <tr>
+                                <th>Username:</th>
+                                <td>${data.username}</td>
+                            </tr>
+                            <tr>
+                                <th>Email:</th>
+                                <td>${data.email || 'Not set'}</td>
+                            </tr>
+                            <tr>
+                                <th>Department:</th>
+                                <td>${data.department || '-'}</td>
+                            </tr>
+                            <tr>
+                                <th>Employee ID:</th>
+                                <td>${data.employee_id || '-'}</td>
+                            </tr>
+                            <tr>
+                                <th>Phone:</th>
+                                <td>${data.phone || '-'}</td>
+                            </tr>
+                            <tr>
+                                <th>Status:</th>
+                                <td>
+                                    ${data.is_active ? '<span class="badge bg-success">Active</span>' : '<span class="badge bg-danger">Inactive</span>'}
+                                    ${data.is_superuser ? '<span class="badge bg-warning text-dark ms-2"><i class="fas fa-crown"></i> Super Admin</span>' : ''}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>Last Login:</th>
+                                <td>${data.last_login || 'Never'}</td>
+                            </tr>
+                            <tr>
+                                <th>Date Joined:</th>
+                                <td>${data.date_joined}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            `;
+            document.getElementById('viewAdminContent').innerHTML = content;
+            const modal = new bootstrap.Modal(document.getElementById('viewAdminModal'));
+            modal.show();
+        })
+        .catch(error => {
+            alert('Error loading admin details');
+            console.error(error);
+        });
+}
+
+function toggleAdminStatus(adminId, username, isActive) {
+    const action = isActive ? 'deactivate' : 'activate';
+    if (confirm(`Are you sure you want to ${action} ${username}?`)) {
+        const form = document.createElement('form');
+        form.method = 'POST';
+        form.action = `/admin-panel/admins/${adminId}/toggle-status/`;
+        
+        const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+        const csrfInput = document.createElement('input');
+        csrfInput.type = 'hidden';
+        csrfInput.name = 'csrfmiddlewaretoken';
+        csrfInput.value = csrfToken;
+        form.appendChild(csrfInput);
+        
+        document.body.appendChild(form);
+        form.submit();
+    }
+}
+
+// Auto-hide success messages
+document.addEventListener('DOMContentLoaded', function() {
+    const alerts = document.querySelectorAll('.alert-success');
+    alerts.forEach(alert => {
+        setTimeout(() => {
+            const bsAlert = new bootstrap.Alert(alert);
+            bsAlert.close();
+        }, 5000);
+    });
+});
+</script>
+
+<style>
+.avatar-xl {
+    width: 100px;
+    height: 100px;
+    font-size: 40px;
+}
+</style>
+{% endblock %}

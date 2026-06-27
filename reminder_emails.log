@@ -1,0 +1,114 @@
+2026-03-04 02:50:40,083 - INFO - ============================================================
+2026-03-04 02:50:40,084 - INFO - Starting Drive Response Reminder Job
+2026-03-04 02:50:40,084 - INFO - Time: 2026-03-04 02:50:40
+2026-03-04 02:50:40,084 - INFO - ============================================================
+2026-03-04 02:50:40,091 - INFO - Found 5 active drive(s)
+2026-03-04 02:50:40,094 - INFO - 
+Processing drive: StartupHub IN - Sample
+2026-03-04 02:50:43,783 - INFO -   Eligible students: 1
+2026-03-04 02:50:43,784 - INFO - 
+Processing drive: TestPro Solutions - Quality Assurance Engineer
+2026-03-04 02:50:47,063 - INFO -   Eligible students: 1
+2026-03-04 02:50:47,063 - INFO - 
+Processing drive: StartupHub - Software Intern
+2026-03-04 02:50:50,561 - INFO -   Eligible students: 1
+2026-03-04 02:50:50,561 - INFO - 
+Processing drive: DataMind Analytics - Data Scientist
+2026-03-04 02:50:53,927 - INFO -   Eligible students: 1
+2026-03-04 02:50:53,928 - INFO - 
+Processing drive: TechCorp Solutions - Software Developer - Full Stack
+2026-03-04 02:50:57,167 - INFO -   Eligible students: 1
+2026-03-04 02:50:57,167 - INFO - 
+============================================================
+2026-03-04 02:50:57,167 - INFO - Reminder Job Complete
+2026-03-04 02:50:57,173 - INFO - ============================================================
+2026-03-04 15:40:09,199 - INFO - ============================================================
+2026-03-04 15:40:09,199 - INFO - Starting Drive Response Reminder Job
+2026-03-04 15:40:09,199 - INFO - Time: 2026-03-04 15:40:09
+2026-03-04 15:40:09,199 - INFO - ============================================================
+2026-03-04 15:40:09,282 - INFO - Found 5 active drive(s)
+2026-03-04 15:40:09,286 - INFO - 
+Processing drive: ZOHO - SOFTWARE DEVELOPER
+2026-03-04 15:40:20,255 - INFO -   Eligible students: 2
+2026-03-04 15:40:20,255 - INFO - 
+Processing drive: TechCorp Solutions - Software Developer - Full Stack
+2026-03-04 15:40:30,288 - INFO -   Eligible students: 2
+2026-03-04 15:40:30,291 - INFO - 
+Processing drive: DataMind Analytics - Data Scientist
+2026-03-04 15:40:40,220 - INFO -   Eligible students: 2
+2026-03-04 15:40:40,220 - INFO - 
+Processing drive: StartupHub - Software Intern
+2026-03-04 15:40:49,928 - INFO -   Eligible students: 2
+2026-03-04 15:40:49,928 - INFO - 
+Processing drive: StartupHub IN - Sample
+2026-03-04 15:40:59,168 - INFO -   Eligible students: 2
+2026-03-04 15:40:59,168 - INFO - 
+============================================================
+2026-03-04 15:40:59,168 - INFO - Reminder Job Complete
+2026-03-04 15:40:59,183 - INFO - ============================================================
+2026-03-04 15:41:37,466 - INFO - ============================================================
+2026-03-04 15:41:37,471 - INFO - Starting Drive Response Reminder Job
+2026-03-04 15:41:37,472 - INFO - Time: 2026-03-04 15:41:37
+2026-03-04 15:41:37,472 - INFO - ============================================================
+2026-03-04 15:41:37,561 - INFO - Found 5 active drive(s)
+2026-03-04 15:41:37,564 - INFO - 
+Processing drive: ZOHO - SOFTWARE DEVELOPER
+2026-03-04 15:41:48,014 - INFO -   Eligible students: 2
+2026-03-04 15:41:48,015 - INFO - 
+Processing drive: TechCorp Solutions - Software Developer - Full Stack
+2026-03-04 15:41:58,054 - INFO -   Eligible students: 2
+2026-03-04 15:41:58,054 - INFO - 
+Processing drive: DataMind Analytics - Data Scientist
+2026-03-04 15:42:08,249 - INFO -   Eligible students: 2
+2026-03-04 15:42:08,250 - INFO - 
+Processing drive: StartupHub - Software Intern
+2026-03-04 15:42:17,901 - INFO -   Eligible students: 2
+2026-03-04 15:42:17,901 - INFO - 
+Processing drive: StartupHub IN - Sample
+2026-03-04 15:42:27,538 - INFO -   Eligible students: 2
+2026-03-04 15:42:27,538 - INFO - 
+============================================================
+2026-03-04 15:42:27,538 - INFO - Reminder Job Complete
+2026-03-04 15:42:27,560 - INFO - ============================================================
+2026-03-07 17:31:31,991 - INFO - ============================================================
+2026-03-07 17:31:31,992 - INFO - Starting Drive Response Reminder Job
+2026-03-07 17:31:31,992 - INFO - Time: 2026-03-07 17:31:31
+2026-03-07 17:31:31,992 - INFO - ============================================================
+2026-03-07 17:31:32,118 - INFO - Found 4 active drive(s)
+2026-03-07 17:31:32,122 - INFO - 
+Processing drive: ZOHO - SOFTWARE DEVELOPER
+2026-03-07 17:31:36,376 - INFO -   Eligible students: 1
+2026-03-07 17:31:36,376 - INFO - 
+Processing drive: TechCorp Solutions - Software Developer - Full Stack
+2026-03-07 17:31:39,946 - INFO -   Eligible students: 1
+2026-03-07 17:31:39,947 - INFO - 
+Processing drive: DataMind Analytics - Data Scientist
+2026-03-07 17:31:43,320 - INFO -   Eligible students: 1
+2026-03-07 17:31:43,321 - INFO - 
+Processing drive: StartupHub - Software Intern
+2026-03-07 17:31:47,014 - INFO -   Eligible students: 1
+2026-03-07 17:31:47,014 - INFO - 
+============================================================
+2026-03-07 17:31:47,016 - INFO - Reminder Job Complete
+2026-03-07 17:31:47,023 - INFO - ============================================================
+2026-03-07 17:32:09,894 - INFO - ============================================================
+2026-03-07 17:32:09,896 - INFO - Starting Drive Response Reminder Job
+2026-03-07 17:32:09,896 - INFO - Time: 2026-03-07 17:32:09
+2026-03-07 17:32:09,896 - INFO - ============================================================
+2026-03-07 17:32:10,084 - INFO - Found 4 active drive(s)
+2026-03-07 17:32:10,094 - INFO - 
+Processing drive: ZOHO - SOFTWARE DEVELOPER
+2026-03-07 17:32:13,370 - INFO -   Eligible students: 1
+2026-03-07 17:32:13,371 - INFO - 
+Processing drive: TechCorp Solutions - Software Developer - Full Stack
+2026-03-07 17:32:16,599 - INFO -   Eligible students: 1
+2026-03-07 17:32:16,599 - INFO - 
+Processing drive: DataMind Analytics - Data Scientist
+2026-03-07 17:45:32,552 - INFO -   Eligible students: 1
+2026-03-07 17:45:32,581 - INFO - 
+Processing drive: StartupHub - Software Intern
+2026-03-07 17:45:32,633 - INFO -   Eligible students: 1
+2026-03-07 17:45:32,633 - INFO - 
+============================================================
+2026-03-07 17:45:32,633 - INFO - Reminder Job Complete
+2026-03-07 17:45:32,654 - INFO - ============================================================
